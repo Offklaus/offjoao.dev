@@ -297,7 +297,7 @@ main:focus:not(:focus-visible) {
     letter-spacing: 0.02em;
   }
 
-  /* "Voltar à capa ↺" é o botão mais largo: o rodapé precisa caber numa linha */
+  /* "Voltar ao início ↺" é o botão mais largo: o rodapé precisa caber numa linha */
   .folio {
     letter-spacing: 0.04em;
   }

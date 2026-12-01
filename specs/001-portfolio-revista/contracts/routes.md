@@ -7,18 +7,20 @@ que cada endereço precisa mostrar; os testes de cada user story verificam esta 
 
 | Rota | Página | Título da aba | Folio | ← Anterior | Avançar |
 |------|--------|---------------|-------|------------|---------|
-| `/` | Capa | `offjoão.dev — Capa` | `01 / 06` | desativado | `Próxima →` → `/perfil` |
-| `/perfil` | Perfil | `offjoão.dev — Perfil` | `02 / 06` | `/` | `Próxima →` → `/destaque` |
-| `/destaque` | Destaque | `offjoão.dev — Destaque` | `03 / 06` | `/perfil` | `Próxima →` → `/projetos` |
-| `/projetos` | Projetos | `offjoão.dev — Projetos` | `04 / 06` | `/destaque` | `Próxima →` → `/roadmap` |
-| `/roadmap` | Roadmap | `offjoão.dev — Roadmap` | `05 / 06` | `/projetos` | `Próxima →` → `/contato` |
-| `/contato` | Contato | `offjoão.dev — Contato` | `06 / 06` | `/roadmap` | `Voltar à capa ↺` → `/` |
-| qualquer outra | Não encontrada | `offjoão.dev — Página não encontrada` | — | — | link "Voltar à capa" → `/` |
+| `/` | Perfil | `offjoão.dev — Perfil` | `01 / 05` | desativado | `Próxima →` → `/destaque` |
+| `/perfil` | redireciona para `/` (endereço antigo do Perfil) | — | — | — | — |
+| `/destaque` | Destaque | `offjoão.dev — Destaque` | `02 / 05` | `/` | `Próxima →` → `/projetos` |
+| `/projetos` | Projetos | `offjoão.dev — Projetos` | `03 / 05` | `/destaque` | `Próxima →` → `/roadmap` |
+| `/roadmap` | Roadmap | `offjoão.dev — Roadmap` | `04 / 05` | `/projetos` | `Próxima →` → `/contato` |
+| `/contato` | Contato | `offjoão.dev — Contato` | `05 / 05` | `/roadmap` | `Voltar ao início ↺` → `/` |
+| qualquer outra | Não encontrada | `offjoão.dev — Página não encontrada` | — | — | link "Voltar ao início" → `/` |
+
+A Capa saiu em 2026-11-27 (repetia o Perfil); o Perfil abre a revista.
 
 ## Moldura comum (toda rota)
 
 - Link "Pular para o conteúdo" como primeiro elemento focável, apontando para `#conteudo`.
-- `<header>` com link da marca (nome acessível "offjoão.dev — capa") → `/`.
+- `<header>` com link da marca (nome acessível "offjoão.dev — início") → `/`.
 - `<nav aria-label="Principal">` com Perfil, Destaque, Projetos, Roadmap, Contato; o item da rota
   atual tem `aria-current="page"`.
 - `<main id="conteudo" tabindex="-1">` com exatamente um `<h1>`.

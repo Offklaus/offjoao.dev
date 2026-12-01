@@ -9,7 +9,7 @@ import Cut from './Cut'
 export default function Masthead({ pageId }) {
   return (
     <header className="bar">
-      <Link className="logo" to="/" aria-label={`${site.brand}${site.domain} — capa`}>
+      <Link className="logo" to="/" aria-label={`${site.brand}${site.domain} — início`}>
         <Cut jag={3} tilt={3} font="brico" paper="white" size="22px">
           {site.brand}
         </Cut>

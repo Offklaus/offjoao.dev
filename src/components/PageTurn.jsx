@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { getTurn } from '../content/navigation'
 
-/** Rodapé "← Anterior · NN / 06 · Próxima →" (contracts/routes.md). A virada é do Book. */
+/** Rodapé "← Anterior · NN / 05 · Próxima →" (contracts/routes.md); a última volta ao início. */
 export default function PageTurn({ pageId }) {
   const turn = getTurn(pageId)
   if (!turn) return null
@@ -24,7 +24,7 @@ export default function PageTurn({ pageId }) {
       <Link className="turn turn--next" to={next.path}>
         {isLast ? (
           <>
-            Voltar à capa <span aria-hidden="true">↺</span>
+            Voltar ao início <span aria-hidden="true">↺</span>
           </>
         ) : (
           <>

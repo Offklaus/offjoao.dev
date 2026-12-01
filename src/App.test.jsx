@@ -3,17 +3,17 @@ import userEvent from '@testing-library/user-event'
 import { renderAt } from './test/renderAt'
 
 describe('US2 · Folhear a revista', () => {
-  it('percorre as seis páginas com Próxima e volta à capa', async () => {
+  it('percorre as cinco páginas com Próxima e volta ao início', async () => {
     const user = userEvent.setup()
     renderAt('/')
 
-    for (const folio of ['02 / 06', '03 / 06', '04 / 06', '05 / 06', '06 / 06']) {
+    for (const folio of ['02 / 05', '03 / 05', '04 / 05', '05 / 05']) {
       await user.click(screen.getByRole('link', { name: 'Próxima' }))
       expect(screen.getByText(folio)).toBeInTheDocument()
     }
 
-    await user.click(screen.getByRole('link', { name: 'Voltar à capa' }))
-    expect(screen.getByRole('heading', { level: 1, name: 'João Victor' })).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'Voltar ao início' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Quem é o dev?' })).toBeInTheDocument()
   })
 
   it('marca a página atual no menu', () => {
@@ -28,7 +28,7 @@ describe('US2 · Folhear a revista', () => {
     renderAt('/projetos')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Outras obras' })).toBeInTheDocument()
-    expect(screen.getByText('04 / 06')).toBeInTheDocument()
+    expect(screen.getByText('03 / 05')).toBeInTheDocument()
   })
 
   it('atualiza o título da aba', () => {
@@ -48,7 +48,7 @@ describe('US2 · Folhear a revista', () => {
     renderAt('/nao-existe')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Página não encontrada' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Voltar à capa' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/')
     expect(screen.queryByRole('navigation', { name: 'Folhear' })).not.toBeInTheDocument()
     expect(document.title).toBe('offjoão.dev — Página não encontrada')
   })

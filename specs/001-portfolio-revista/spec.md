@@ -12,13 +12,17 @@ Seguir a metodologia Spec-Driven Development."
 
 ## User Scenarios & Testing *(mandatory)*
 
-O portfólio é uma "revista" de seis páginas: 01 Capa, 02 Perfil, 03 Matéria de capa,
-04 Projetos, 05 Roadmap e 06 Contato. *(Revisão 2026-11-27: Roadmap entra entre Projetos e
-Contato.)* O visitante típico é um recrutador, cliente ou colega que chega
+O portfólio é uma "revista" de cinco páginas: 01 Perfil, 02 Matéria de capa, 03 Projetos,
+04 Roadmap e 05 Contato. *(Revisão 2026-11-27: Roadmap entra entre Projetos e Contato; a
+Capa sai e o Perfil passa a abrir a revista, no endereço principal.)* O visitante típico é um recrutador, cliente ou colega que chega
 por um link (LinkedIn, currículo, GitHub) e quer saber, rápido, quem é o João, o que ele
 já construiu e como falar com ele.
 
-### User Story 1 - Ver a capa e entender quem é o dev (Priority: P1)
+### ~~User Story 1 - Ver a capa e entender quem é o dev~~ (removida em 2026-11-27)
+
+*(Revisão 2026-11-27: "retire a primeira pagina do portifolio, pois percebi que nao tem a necessidade, parece que a inforção sobre mim esta duplicada, e o layuout do perfil esta ate melhor". A Capa saiu do site; o Perfil
+(US5) abre a revista no endereço principal e `/perfil` leva a ele. O texto abaixo fica só
+como histórico.)*
 
 O visitante abre o endereço principal e vê a capa: o nome "João Victor" em destaque, a
 área (FullStack · Engenharia de Software), uma frase de apresentação e a foto
@@ -48,22 +52,23 @@ frase e foto (ou o espaço da foto) aparecem e que o menu leva às outras págin
 
 O visitante navega entre as páginas como quem folheia uma revista: pelo menu do topo
 ou pelos controles "← Anterior" e "Próxima →" no rodapé, que mostram o número da página
-("02 / 06"). A página atual fica destacada no menu.
+("02 / 05"). A página atual fica destacada no menu.
 
-**Why this priority**: é o que conecta as seis páginas e dá a identidade de revista;
+**Why this priority**: é o que conecta as cinco páginas e dá a identidade de revista;
 sem navegação o conteúdo fica inacessível.
 
-**Independent Test**: a partir da capa, clicar "Próxima →" quatro vezes e conferir que
-cada página aparece na ordem com o folio certo (cinco vezes, com o Roadmap); na última, o botão volta à capa.
+**Independent Test**: a partir do Perfil (início), clicar "Próxima →" quatro vezes e
+conferir que cada página aparece na ordem com o folio certo; na última, o botão volta ao
+início.
 
 **Acceptance Scenarios**:
 
-1. **Given** a capa, **When** o visitante aciona "Próxima →", **Then** abre o Perfil com o
-   folio "02 / 06".
-2. **Given** a capa, **When** o visitante olha o rodapé, **Then** "← Anterior" aparece
+1. **Given** o Perfil (início), **When** o visitante aciona "Próxima →", **Then** abre a
+   Matéria de capa com o folio "02 / 05".
+2. **Given** o Perfil (início), **When** o visitante olha o rodapé, **Then** "← Anterior" aparece
    desativado.
-3. **Given** a página Contato (06 / 06), **When** o visitante aciona "Voltar à capa ↺",
-   **Then** abre a capa.
+3. **Given** a página Contato (05 / 05), **When** o visitante aciona "Voltar ao início ↺",
+   **Then** abre o Perfil.
 4. **Given** qualquer página, **When** o visitante escolhe um item do menu, **Then** abre a
    página correspondente e esse item fica marcado como página atual.
 5. **Given** um link copiado de uma página interna (ex.: Projetos), **When** outra pessoa
@@ -124,7 +129,8 @@ Na página Perfil ("Quem é o dev?"), o visitante lê que o João estuda Engenha
 Software na UNINTER, constrói sistemas web para problemas reais e trabalha com JavaScript,
 Node.js, Express, React e PostgreSQL, como desenvolvedor FullStack.
 
-**Why this priority**: dá contexto humano e técnico; complementa a capa.
+**Why this priority**: dá contexto humano e técnico; desde 2026-11-27 é a primeira página
+(endereço principal), no lugar da Capa.
 
 **Independent Test**: abrir a página Perfil e conferir foto, frases de apresentação e a
 lista de tecnologias.
@@ -204,7 +210,7 @@ cursos da Alura com o estado de cada um.
 ### Edge Cases
 
 - Endereço inexistente (ex.: `/qualquer-coisa`): mostra uma página "não encontrada" no
-  mesmo estilo, com link de volta à capa.
+  mesmo estilo, com link de volta ao início (o Perfil).
 - Foto ou print ainda não fornecido: aparece o espaço com rótulo entre colchetes, nunca
   ícone de imagem quebrada.
 - Projeto sem link: cartão sem comportamento de link.
@@ -222,14 +228,15 @@ cursos da Alura com o estado de cada um.
 
 ### Functional Requirements
 
-- **FR-001**: O site MUST ter seis páginas, cada uma com endereço próprio e
-  compartilhável: Capa, Perfil, Destaque, Projetos, Roadmap e Contato.
+- **FR-001**: O site MUST ter cinco páginas, cada uma com endereço próprio e
+  compartilhável: Perfil (no endereço principal; `/perfil` leva a ele), Destaque, Projetos,
+  Roadmap e Contato. *(Revisão 2026-11-27: a Capa saiu, a pedido do dono.)*
 - **FR-002**: Toda página MUST exibir o cabeçalho com a marca "offjoão.dev" (link para a
-  capa) e o menu com Perfil, Destaque, Projetos, Roadmap e Contato, marcando a página atual.
+  página inicial) e o menu com Perfil, Destaque, Projetos, Roadmap e Contato, marcando a página atual.
 - **FR-003**: Toda página MUST exibir o rodapé de folhear com "← Anterior", o folio
-  "NN / 06" e "Próxima →"; na capa "Anterior" fica desativado e na página 06 o avanço
-  vira "Voltar à capa ↺".
-- **FR-004**: A capa MUST exibir o nome (João Victor), a área, a frase de
+  "NN / 05" e "Próxima →"; na primeira página (Perfil) "Anterior" fica desativado e na
+  página 05 o avanço vira "Voltar ao início ↺".
+- ~~**FR-004**~~ (removido em 2026-11-27 com a Capa): A capa MUST exibir o nome (João Victor), a área, a frase de
   apresentação e foto.
 - **FR-005**: A página Perfil MUST exibir foto, apresentação e a
   stack em etiquetas, cada tecnologia com o seu ícone na cor da marca (Simple Icons,
@@ -250,7 +257,7 @@ cursos da Alura com o estado de cada um.
 - **FR-008**: A página Contato MUST exibir e-mail, GitHub, LinkedIn e currículo, cada um
   levando ao destino correspondente; destinos externos abrem em nova aba.
 - **FR-009**: Endereços inexistentes MUST mostrar uma página "não encontrada" com link
-  para a capa.
+  para o início (o Perfil).
 - **FR-010**: Todos os textos e links MUST ser editáveis em um único lugar, separado do
   layout.
 - **FR-011**: Informação ainda não fornecida MUST aparecer como placeholder explícito entre
@@ -294,7 +301,7 @@ cursos da Alura com o estado de cada um.
 
 ### Key Entities
 
-- **Página da revista**: número (01–06), nome, endereço, título da aba, página anterior e
+- **Página da revista**: número (01–05), nome, endereço, título da aba, página anterior e
   próxima.
 - **Projeto**: número, nome, descrição curta, imagem (opcional), link (opcional),
   destaque (sim/não). O destaque tem ainda subtítulo, resumo, tipo e tecnologias.
@@ -310,7 +317,7 @@ cursos da Alura com o estado de cada um.
 ### Measurable Outcomes
 
 - **SC-001**: Um visitante identifica nome, área e principal projeto do João em até 10
-  segundos na capa.
+  segundos a partir da primeira página (o Perfil, desde 2026-11-27).
 - **SC-002**: Qualquer página é alcançada em no máximo 1 clique a partir de qualquer outra
   (menu sempre visível).
 - **SC-003**: A primeira página fica legível e utilizável em menos de 2 segundos numa

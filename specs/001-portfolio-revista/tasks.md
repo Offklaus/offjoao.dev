@@ -314,3 +314,9 @@ Task: "Componente Cut em src/components/Cut.jsx"   (T010)
 - [X] T103 Linha do tempo em `src/styles/pages.css`: trilho no meio e módulos alternando no computador, trilho à esquerda no celular; duas colunas em Cursando agora; tokens `--c-ink-faint`, `--c-rule-faint`, `--c-ink-wash`
 - [X] T104 Rolagem só no `<main>` do Roadmap e animação leve ligada à rolagem (`animation-timeline: view()`/`scroll()`), parada com `prefers-reduced-motion`; recortes da linha do tempo fora da colagem de entrada (`data-intro-skip` no `useIntro` e em `intro.css`)
 - [X] T105 Conferir no navegador: as outras páginas continuam sem rolagem nas 8 telas, Roadmap sem rolagem horizontal, abas por teclado, menu com 5 itens no celular, entrada ≤ 2 s; `npm run lint`, `npm test`, `npm run build`
+
+## Phase 23: Sem Capa — o Perfil abre a revista (FR-001, FR-003, FR-009; constituição 1.2.1)
+
+- [X] T106 Testes primeiro: Perfil em `/` com folio 01 / 05, `/perfil` redireciona, marca "offjoão.dev — início", menu com as cinco páginas (`src/pages/Perfil.test.jsx`); folios /05 e "Voltar ao início" em `App.test.jsx`, `PageTurn.test.jsx` e `Roadmap.test.jsx`; `Capa.test.jsx` removido
+- [X] T107 Capa removida: `pages` sem `capa` e Perfil em `/` (`src/content/site.js`, sem `capa` nem `site.role`), redirecionamento de `/perfil` em `src/App.jsx`, `views.js` sem `Capa`; "Voltar ao início" em `PageTurn.jsx` e `NaoEncontrada.jsx`; marca com "— início" em `Masthead.jsx`; `Capa.jsx`, regras `.capa*`/`.lede` e `public/foto-joao-recorte.webp` apagados
+- [X] T108 Spec (US1/FR-004 removidos, US2/FR-001/003/009/SC-001), rotas, modelo de dados, desvio no plano, constituição 1.2.1 e README; conferir as 5 rotas nas 8 telas, `npm run lint`, `npm test`, `npm run build`

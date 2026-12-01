@@ -14,7 +14,7 @@ describe('US7 · Roadmap de estudos', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Roadmap de estudos' })).toBeInTheDocument()
     const menu = screen.getByRole('navigation', { name: 'Principal' })
     expect(within(menu).getByRole('link', { name: 'Roadmap' })).toHaveAttribute('aria-current', 'page')
-    expect(screen.getByText('05 / 06')).toBeInTheDocument()
+    expect(screen.getByText('04 / 05')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Anterior' })).toHaveAttribute('href', '/projetos')
     expect(screen.getByRole('link', { name: 'Próxima' })).toHaveAttribute('href', '/contato')
     expect(document.title).toBe('offjoão.dev — Roadmap')

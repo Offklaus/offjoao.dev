@@ -11,30 +11,19 @@
 export const site = {
   brand: 'offjoão',
   domain: '.dev',
-  role: 'FullStack · Engenharia de Software',
 }
 
-/** Ordem das páginas = ordem de folhear. */
+/**
+ * Ordem das páginas = ordem de folhear. O Perfil abre a revista no endereço principal
+ * (a Capa saiu em 2026-11-27: repetia o Perfil); /perfil redireciona para / (App.jsx).
+ */
 export const pages = [
-  { id: 'capa', path: '/', label: 'Capa', inMenu: false },
-  { id: 'perfil', path: '/perfil', label: 'Perfil', inMenu: true },
+  { id: 'perfil', path: '/', label: 'Perfil', inMenu: true },
   { id: 'destaque', path: '/destaque', label: 'Destaque', inMenu: true },
   { id: 'projetos', path: '/projetos', label: 'Projetos', inMenu: true },
   { id: 'roadmap', path: '/roadmap', label: 'Roadmap', inMenu: true },
   { id: 'contato', path: '/contato', label: 'Contato', inMenu: true },
 ]
-
-export const capa = {
-  title: 'João Victor', // em duas linhas na capa (uma por palavra)
-  intro: 'Sistemas web para problemas reais, do chão de fábrica à agenda de um salão.',
-  photo: {
-    src: '/foto-joao-recorte.webp',
-    alt: 'Foto de João Victor sorrindo, de óculos e camisa preta',
-    placeholder: '[Sua foto]',
-    ratio: '900 / 1027', // foto inteira, na proporção da imagem
-    cutout: true, // sem fundo (WebP transparente): sem caixa, direto na página
-  },
-}
 
 export const perfil = {
   titulo: ['Quem', 'é o dev?'],

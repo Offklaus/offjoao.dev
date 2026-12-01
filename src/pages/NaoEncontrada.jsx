@@ -14,11 +14,11 @@ export default function NaoEncontrada() {
         </Cut>
       </h1>
       <p className="body-copy">
-        <Type text="Essa página foi arrancada da revista. Volte para a capa e folheie de novo." />
+        <Type text="Essa página foi arrancada da revista. Volte ao início e folheie de novo." />
       </p>
       <p>
         <Link className="turn turn--next" to="/">
-          Voltar à capa
+          Voltar ao início
         </Link>
       </p>
     </div>

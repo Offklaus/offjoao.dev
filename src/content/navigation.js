@@ -11,7 +11,7 @@ export function findPage(pathname) {
   return pages.find((page) => page.path === path)
 }
 
-/** Dados do rodapé de folhear: folio, anterior e próxima (a última volta à capa). */
+/** Dados do rodapé de folhear: folio, anterior e próxima (a última volta ao início, o Perfil). */
 export function getTurn(pageId) {
   const index = pages.findIndex((page) => page.id === pageId)
   if (index === -1) return null

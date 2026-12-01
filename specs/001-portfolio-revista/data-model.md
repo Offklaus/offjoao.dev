@@ -10,20 +10,19 @@ Não há banco de dados nem estado mutável.
 | `brand` | string | marca recortada no cabeçalho ("offjoão") |
 | `domain` | string | sufixo da marca (".dev") |
 | `author` | string | nome usado em "por João" |
-| `role` | string | área exibida na capa |
 
 ## Page (`pages`, lista ordenada)
 
 | Campo | Tipo | Regra |
 |-------|------|-------|
-| `id` | `'capa' \| 'perfil' \| 'destaque' \| 'projetos' \| 'roadmap' \| 'contato'` | único |
-| `path` | string | começa com `/`; único; a capa é `/` |
+| `id` | `'perfil' \| 'destaque' \| 'projetos' \| 'roadmap' \| 'contato'` | único |
+| `path` | string | começa com `/`; único; o Perfil (primeira página) é `/` |
 | `label` | string | texto do menu e do título da aba |
-| `inMenu` | boolean | a capa não aparece no menu (a marca leva a ela) |
+| `inMenu` | boolean | hoje todas aparecem no menu (a marca leva ao Perfil) |
 
 **Derivados**: `number` = posição + 1, exibido com 2 dígitos ("02"); total = tamanho da
-lista ("06"); `prev`/`next` = vizinhos na lista. A última página aponta `next` para a capa
-com o rótulo "Voltar à capa ↺"; a primeira não tem `prev`.
+lista ("05"); `prev`/`next` = vizinhos na lista. A última página aponta `next` para o início
+(o Perfil) com o rótulo "Voltar ao início ↺"; a primeira não tem `prev`.
 
 ## Image
 
@@ -34,10 +33,9 @@ com o rótulo "Voltar à capa ↺"; a primeira não tem `prev`.
 | `placeholder` | string | texto entre colchetes mostrado quando `src` é `null` |
 | `position` | string (opcional) | ponto focal no recorte (`object-position`), ex.: `'top'` para prints de site |
 
-## Profile (`capa` e `perfil`)
+## Profile (`perfil`)
 
-- `capa`: `title` ("Portfólio"), `chamada` (2ª linha, "que saíram do papel"), `intro`,
-  `photo: Image`. A 1ª linha da chamada é derivada: `${projetos.length + 1} projetos`.
+- `capa` e `site.role` saíram em 2026-11-27 com a página Capa.
 - `perfil`: `titulo: [string, string]`, `lead`, `paragrafos: string[]`,
   `stack: string[]`, `photo: Image`.
 

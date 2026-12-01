@@ -50,6 +50,11 @@ WCAG 2.2 AA; sem rastreamento
 
 ### Desvios do design (registrados conforme Princípio I)
 
+0. **Sem Capa (2026-11-27)**: a prancha "01 · Capa" do canvas não vai mais para o site, a
+   pedido do dono (a informação repetia o Perfil, cujo layout ele prefere). O Perfil é a
+   primeira página, em `/`; `/perfil` redireciona; o folio passa a "NN / 05" e a última
+   página volta ao início.
+
 1. **Movimento reduzido**: no canvas a regra `prefers-reduced-motion` repete a animação;
    aqui ela desliga a animação de folhear (FR-015).
 2. **Links vazios**: o canvas usa `href="#"` em projetos e currículo sem destino; aqui
@@ -149,7 +154,6 @@ src/
 │   ├── Photo.jsx          # foto/print com borda rasgada e fita
 │   └── SmartLink.jsx      # link interno/externo/ausente
 ├── pages/
-│   ├── Capa.jsx
 │   ├── Perfil.jsx
 │   ├── Destaque.jsx
 │   ├── Projetos.jsx

@@ -1,8 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.1 → 1.2.0 (MINOR: exceção do Roadmap no Princípio VI)
-- Modified principles: VI. Uma Página, Uma Tela (a página Roadmap pode rolar dentro da
-  área de conteúdo, a pedido do dono em 2026-11-27)
+- Version change: 1.2.0 → 1.2.1 (PATCH: lista de páginas do Princípio I sem a Capa)
+- Modified principles: I. Fidelidade ao Design (a Capa saiu e o Perfil abre a revista, a
+  pedido do dono em 2026-11-27); VI na 1.2.0 (exceção de rolagem do Roadmap)
 - Added principles: nenhum
 - Added sections: nenhuma
 - Removed sections: nenhuma
@@ -21,8 +21,9 @@ Sync Impact Report
   (Anton, Instrument Serif itálico, Bricolage Grotesque 800, Space Mono) e os
   componentes de recorte de papel (letras recortadas); fotos e prints com contorno fino,
   sem borda rasgada nem fita (revisão de 2026-11-25, a pedido do autor).
-- As cinco páginas do canvas (Capa, Perfil, Destaque, Projetos, Contato) e a navegação
-  de "folhear" (Anterior / folio NN/05 / Próxima) DEVEM existir no site.
+- As páginas do canvas (Perfil, Destaque, Projetos, Roadmap, Contato) e a navegação
+  de "folhear" (Anterior / folio NN/05 / Próxima) DEVEM existir no site. A Capa saiu em
+  2026-11-27, a pedido do autor (repetia o Perfil); o Perfil abre a revista.
 - Cores, fontes e medidas vivem em tokens CSS únicos; nenhum componente usa hex solto.
 - Qualquer desvio do design DEVE ser registrado no `plan.md` da feature com o motivo.
 
@@ -126,4 +127,4 @@ página impressa, e rolar quebra essa leitura.
 - Toda violação justificada vai na tabela "Complexity Tracking" do plano da feature.
 - Revisão de conformidade: ao final de cada feature, conferir os seis princípios.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-27
+**Version**: 1.2.1 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-27

@@ -1,7 +1,7 @@
 # offjoão.dev — Portfólio "Revista 2002"
 
-Portfólio pessoal em formato de revista de seis páginas (Capa, Perfil, Matéria de capa,
-Projetos, Roadmap e Contato), com letras recortadas de papel, fotos com contorno fino, a foto da capa sem fundo e navegação
+Portfólio pessoal em formato de revista de cinco páginas (Perfil, Matéria de capa,
+Projetos, Roadmap e Contato), com letras recortadas de papel, fotos com contorno fino e navegação
 de "folhear". Feito com **Vite + React** a partir do design "Portfólio — Revista 2002".
 
 ## Rodar
@@ -32,7 +32,7 @@ mexer nos componentes.
 
 ### Pendências de conteúdo
 
-- [x] Foto da capa e do perfil (`public/foto-joao.webp`)
+- [x] Foto do perfil (`public/foto-joao.webp`); o Perfil abre a revista desde que a Capa saiu
 - [x] Frase pessoal no perfil (`perfil.paragrafos[0]`): em busca de estágio
 - [x] Repositório do OEE-Fabric (`destaque.repo`) — **o repositório está privado no GitHub:
   visitantes veem 404 até ele ficar público**
@@ -55,7 +55,7 @@ src/
 ├── content/      # site.js (conteúdo) e navigation.js (ordem/folio)
 ├── styles/       # tokens, base, peças de papel e layout das páginas
 ├── components/   # Layout, Masthead, PageTurn, Cut, Photo, SmartLink
-├── pages/        # Capa, Perfil, Destaque, Projetos, Roadmap, Contato, NaoEncontrada
+├── pages/        # Perfil, Destaque, Projetos, Roadmap, Contato, NaoEncontrada
 └── test/         # setup do Vitest e helper renderAt
 ```
 
