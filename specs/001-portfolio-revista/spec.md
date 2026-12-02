@@ -117,7 +117,7 @@ resumo, ficha técnica e link do repositório.
 **Acceptance Scenarios**:
 
 1. **Given** a página Destaque, **When** carrega, **Then** mostra o rótulo "Matéria de capa ·
-   TCC", o título em recortes e o subtítulo sobre o OEE-Fabric.
+   TCC", o título e o subtítulo sobre o OEE-Fabric.
 2. **Given** a ficha técnica, **When** o visitante aciona "Ver repositório ↗", **Then** o
    repositório abre em nova aba.
 
@@ -214,7 +214,7 @@ cursos da Alura com o estado de cada um.
 - Foto ou print ainda não fornecido: aparece o espaço com rótulo entre colchetes, nunca
   ícone de imagem quebrada.
 - Projeto sem link: cartão sem comportamento de link.
-- Tela de 360px: menu e controles quebram linha, títulos em recorte reduzem, nada vaza
+- Tela de 360px: menu e controles quebram linha, títulos reduzem, nada vaza
   para os lados.
 - Tela baixa (notebook com barra do navegador, celular deitado): a página continua inteira
   na tela; a foto é o que encolhe primeiro.
@@ -262,9 +262,10 @@ cursos da Alura com o estado de cada um.
   layout.
 - **FR-011**: Informação ainda não fornecida MUST aparecer como placeholder explícito entre
   colchetes.
-- **FR-012**: O site MUST seguir a identidade visual do canvas "Revista 2002": letras
-  recortadas de papel, fotos com contorno fino (sem borda rasgada desde a revisão de 25/11), paleta preto/creme e as quatro
-  famílias tipográficas.
+- **FR-012**: O site MUST seguir a identidade visual do canvas "Revista 2002": fotos com
+  contorno fino (sem borda rasgada desde a revisão de 25/11), paleta preto/creme e as
+  famílias tipográficas. Títulos, marca e marcos do Roadmap MUST ser texto normal na
+  Open Sauce Sans, a mesma fonte dos textos, sem recorte de papel. *(Revisão 2026-12-02: "retire todo os textos que contem o design de rasgados de papel, troca pra texto normal, e usse a Font cooper bt"; depois do teste da Open Sauce Sans: "Sim, essa".)*
 - **FR-013**: Todo conteúdo e controle MUST ser utilizável por teclado e leitor de tela,
   com foco visível e contraste adequado.
 - **FR-014**: Ao trocar de página, a visualização MUST voltar ao topo e o título da aba
@@ -279,15 +280,15 @@ cursos da Alura com o estado de cada um.
 - ~~FR-017 / FR-018~~: virada de página animada e arraste da ponta — **removidos em
   2026-11-23** a pedido do dono (ver FR-015).
 - **FR-019**: Ao abrir cada página, o conteúdo MUST entrar em no máximo 2 s, com os mesmos
-  tempos e curvas em todas: os papéis rasgados dos títulos são colados de ponta a ponta,
-  da esquerda para a direita, e os textos são batidos letra a letra como numa máquina de
-  escrever, no mesmo ritmo e em cascata. O leitor de tela recebe o texto inteiro, nada
+  tempos e curvas em todas: os títulos e os textos são batidos letra a letra como numa
+  máquina de escrever, no mesmo ritmo e em cascata. O leitor de tela recebe o texto inteiro, nada
   rola durante ou depois da entrada, e com `prefers-reduced-motion: reduce` tudo aparece
   pronto. *(Revisão 2026-11-25: "crie uma animação que tenha no máximo 2 seg em cada
   página [...] máquina de escrever [...] colada de ponta a ponta". Revisão 2026-11-26:
   "parece que esta colando ela por inteira" — a colagem passa a ser uma passada contínua,
   em velocidade constante, que assenta os papéis da ponta esquerda à direita, um emendado
-  no outro, com uma dobra marcando onde o papel está sendo pressionado.)*
+  no outro, com uma dobra marcando onde o papel está sendo pressionado. Revisão
+  2026-12-02: sem papéis rasgados, a colagem saiu e o título também é batido à máquina.)*
 - **FR-020**: A página Roadmap MUST mostrar o roadmap de estudos em linha do tempo
   vertical, com duas abas usáveis por teclado: "Concluído" (selecionada ao abrir) e
   "Cursando agora" (`?aba=cursando` abre direto nela). Concluído: as disciplinas aprovadas
@@ -296,8 +297,8 @@ cursos da Alura com o estado de cada um.
   com o seu estado — concluído (caixa marcada), estudando agora (borda tracejada e a
   porcentagem feita) ou a fazer (contorno apagado). É a única página que rola, só na área
   de conteúdo, com uma animação leve (cada cartão sobe ao entrar na tela e a linha do
-  trilho se preenche) que para com `prefers-reduced-motion`. O título é colado na entrada
-  como nas outras páginas; a linha do tempo não entra na colagem.
+  trilho se preenche) que para com `prefers-reduced-motion`. O título é batido à
+  máquina na entrada como nas outras páginas; a linha do tempo não entra na digitação.
 
 ### Key Entities
 

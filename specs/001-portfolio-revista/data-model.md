@@ -7,7 +7,7 @@ Não há banco de dados nem estado mutável.
 
 | Campo | Tipo | Regra |
 |-------|------|-------|
-| `brand` | string | marca recortada no cabeçalho ("offjoão") |
+| `brand` | string | marca no cabeçalho ("offjoão") |
 | `domain` | string | sufixo da marca (".dev") |
 | `author` | string | nome usado em "por João" |
 
@@ -36,7 +36,7 @@ lista ("05"); `prev`/`next` = vizinhos na lista. A última página aponta `next`
 ## Profile (`perfil`)
 
 - `capa` e `site.role` saíram em 2026-11-27 com a página Capa.
-- `perfil`: `titulo: [string, string]`, `lead`, `paragrafos: string[]`,
+- `perfil`: `titulo: string`, `lead`, `paragrafos: string[]`,
   `stack: string[]`, `photo: Image`.
 
 ## Project (`destaque` e `projetos`)
@@ -51,7 +51,7 @@ lista ("05"); `prev`/`next` = vizinhos na lista. A última página aponta `next`
 | `stack` | string[] | tecnologias, cada uma com ícone (`src/content/stackIcons.js`) |
 | `status` | string? | etiqueta no canto do print (ex.: `'Em produção'`); ausente = sem etiqueta (só em `projetos`) |
 
-`destaque` acrescenta: `kicker`, `titulo: string[3]`, `subtitulo`, `resumo`, `tipo`,
+`destaque` acrescenta: `kicker`, `titulo: string`, `subtitulo`, `resumo`, `tipo`,
 `stack`, `repo: { label: string, href: string | null }` (o rótulo fica entre colchetes
 enquanto `href` for `null`).
 
@@ -59,7 +59,7 @@ enquanto `href` for `null`).
 
 | Campo | Tipo | Regra |
 |-------|------|-------|
-| `titulo` | `string[2]` | os dois recortes do título ("Roadmap", "de estudos") |
+| `titulo` | string | "Roadmap de estudos" |
 | `faculdade.nome`, `faculdade.curso` | string | "UNINTER", "Engenharia de Software" |
 | `faculdade.concluidas` | `{ ano, modulos: { modulo, disciplinas: string[] }[] }[]` | do mais antigo ao mais novo; só aprovadas, sem atividades extensionistas nem reprovações |
 | `faculdade.cursando` | `{ ano, modulo, disciplinas: string[] }` | o módulo em curso, sem estágio nem atividades complementares |

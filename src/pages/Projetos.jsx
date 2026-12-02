@@ -1,4 +1,3 @@
-import Cut from '../components/Cut'
 import Photo from '../components/Photo'
 import SmartLink from '../components/SmartLink'
 import StackList from '../components/StackList'
@@ -8,13 +7,8 @@ import { projetos } from '../content/site'
 export default function Projetos() {
   return (
     <div className="sheet">
-      <h1 className="title-cuts">
-        <Cut jag={2} tilt={1} font="anton" paper="white" size="clamp(34px, min(6.7vw, 10.5svh), 96px)">
-          Outras
-        </Cut>{' '}
-        <Cut jag={1} tilt={2} font="serif" paper="news" size="clamp(32px, min(6.4vw, 10svh), 92px)">
-          obras
-        </Cut>
+      <h1 className="page-title">
+        <Type text="Outras obras" />
       </h1>
 
       <ul className="cards" aria-label="Projetos">

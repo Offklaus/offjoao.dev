@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { pages, site } from '../content/site'
-import Cut from './Cut'
 
 /**
  * Cabeçalho impresso em cada folha. `pageId` é a página desta folha (e não a URL):
@@ -10,10 +9,8 @@ export default function Masthead({ pageId }) {
   return (
     <header className="bar">
       <Link className="logo" to="/" aria-label={`${site.brand}${site.domain} — início`}>
-        <Cut jag={3} tilt={3} font="brico" paper="white" size="22px">
-          {site.brand}
-        </Cut>
-        <span className="logo-domain">{site.domain}</span>
+        {site.brand}
+        {site.domain}
       </Link>
       <nav className="menu" aria-label="Principal">
         <ul>

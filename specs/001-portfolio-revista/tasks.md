@@ -320,3 +320,11 @@ Task: "Componente Cut em src/components/Cut.jsx"   (T010)
 - [X] T106 Testes primeiro: Perfil em `/` com folio 01 / 05, `/perfil` redireciona, marca "offjoão.dev — início", menu com as cinco páginas (`src/pages/Perfil.test.jsx`); folios /05 e "Voltar ao início" em `App.test.jsx`, `PageTurn.test.jsx` e `Roadmap.test.jsx`; `Capa.test.jsx` removido
 - [X] T107 Capa removida: `pages` sem `capa` e Perfil em `/` (`src/content/site.js`, sem `capa` nem `site.role`), redirecionamento de `/perfil` em `src/App.jsx`, `views.js` sem `Capa`; "Voltar ao início" em `PageTurn.jsx` e `NaoEncontrada.jsx`; marca com "— início" em `Masthead.jsx`; `Capa.jsx`, regras `.capa*`/`.lede` e `public/foto-joao-recorte.webp` apagados
 - [X] T108 Spec (US1/FR-004 removidos, US2/FR-001/003/009/SC-001), rotas, modelo de dados, desvio no plano, constituição 1.2.1 e README; conferir as 5 rotas nas 8 telas, `npm run lint`, `npm test`, `npm run build`
+
+## Phase 24: Títulos em texto normal, na Open Sauce Sans (FR-012, FR-019; constituição 2.0.0)
+
+- [X] T109 Testes primeiro: cada página com o título em texto normal (`.page-title`, sem `.cut`) em `src/App.test.jsx`; testes da colagem removidos de `src/motion/intro.test.js`
+- [X] T110 Open Sauce Sans por `@fontsource/open-sauce-sans` (pesos 400, 500, 700, 800 e 900 em `src/main.jsx`; `--f-title` e `--f-sans` em `tokens.css`); Anton e Bricolage Grotesque fora do `index.html`; a Cooper BT, testada antes, saiu
+- [X] T111 `Cut.jsx`, classes de recorte e tokens do papel-jornal apagados; títulos com `<Type>`, marca, anos, níveis e colunas do Roadmap em texto; `titulo` vira texto em `site.js`
+- [X] T112 Colagem fora de `intro.js`, `useIntro.js` e `intro.css`; `data-intro-skip` removido
+- [X] T113 Conferir as 5 rotas e a 404 nas 8 telas, entrada ≤ 2 s, `npm run lint`, `npm test`, `npm run build`

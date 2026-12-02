@@ -1,4 +1,3 @@
-import Cut from '../components/Cut'
 import Photo from '../components/Photo'
 import SmartLink from '../components/SmartLink'
 import StackList from '../components/StackList'
@@ -7,29 +6,19 @@ import { withBase } from '../content/base'
 import { destaque } from '../content/site'
 
 /**
- * Matéria de capa (TCC): título em recortes numa linha só, depois o texto (problema,
+ * Matéria de capa (TCC): título, depois o texto (problema,
  * solução e os botões) à esquerda e o print + ficha técnica à direita.
  */
 export default function Destaque() {
-  const [antes, meio, depois] = destaque.titulo
-
   return (
     <div className="sheet destaque">
       <div className="destaque-head">
         <span className="kicker">
           <Type text={destaque.kicker} />
         </span>
-        <h1 className="title-cuts destaque-title">
-          <Cut jag={1} tilt={1} font="serif" paper="white" size="clamp(18px, min(3vw, 5.5svh), 52px)">
-            {antes}
-          </Cut>{' '}
-          <Cut jag={2} tilt={2} font="anton" paper="ink" size="clamp(22px, min(4.6vw, 8svh), 84px)">
-            {meio}
-          </Cut>{' '}
-          <Cut jag={3} tilt={3} font="brico" paper="news" size="clamp(20px, min(4vw, 7svh), 72px)">
-            {depois}
-          </Cut>
-        </h1>
+        <h1 className="page-title destaque-title">
+        <Type text={destaque.titulo} />
+      </h1>
       </div>
 
       <div className="spread destaque-spread">

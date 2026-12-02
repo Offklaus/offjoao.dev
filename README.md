@@ -1,7 +1,7 @@
 # offjoão.dev — Portfólio "Revista 2002"
 
 Portfólio pessoal em formato de revista de cinco páginas (Perfil, Matéria de capa,
-Projetos, Roadmap e Contato), com letras recortadas de papel, fotos com contorno fino e navegação
+Projetos, Roadmap e Contato), com títulos e textos na Open Sauce Sans, fotos com contorno fino e navegação
 de "folhear". Feito com **Vite + React** a partir do design "Portfólio — Revista 2002".
 
 ## Rodar
@@ -53,7 +53,7 @@ mexer nos componentes.
 ```text
 src/
 ├── content/      # site.js (conteúdo) e navigation.js (ordem/folio)
-├── styles/       # tokens, base, peças de papel e layout das páginas
+├── styles/       # tokens, base, fotos e layout das páginas
 ├── components/   # Layout, Masthead, PageTurn, Cut, Photo, SmartLink
 ├── pages/        # Perfil, Destaque, Projetos, Roadmap, Contato, NaoEncontrada
 └── test/         # setup do Vitest e helper renderAt

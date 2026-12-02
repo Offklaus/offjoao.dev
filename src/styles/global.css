@@ -149,20 +149,15 @@ main:focus:not(:focus-visible) {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  font-family: var(--f-sans);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--f-title);
+  font-size: 24px;
+  font-weight: 900;
   text-decoration: none;
   color: var(--c-ink);
 }
 
 .logo:hover {
   color: var(--c-ink);
-}
-
-.logo-domain {
-  margin-left: 6px;
 }
 
 .menu ul {

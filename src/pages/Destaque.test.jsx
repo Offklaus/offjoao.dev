@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { renderAt } from '../test/renderAt'
 
 describe('US4 · Matéria de capa', () => {
-  it('apresenta rótulo, título em recortes, subtítulo e o print do OEE-Fabric', () => {
+  it('apresenta rótulo, título, subtítulo e o print do OEE-Fabric', () => {
     renderAt('/destaque')
 
     expect(screen.getByText('Matéria de capa · TCC')).toBeInTheDocument()

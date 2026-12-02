@@ -1,48 +1,10 @@
-/* Entrada da página (src/motion): enquanto a entrada vai rodar, letras e papéis começam
-   invisíveis já na primeira pintura; o useIntro anima cada um até aparecer inteiro. */
+/* Entrada da página (src/motion): enquanto a entrada vai rodar, as letras e os ícones
+   começam invisíveis já na primeira pintura; o useIntro mostra cada um no seu instante. */
 /* Um item com ícone (etiqueta da stack) surge inteiro quando o ícone é carimbado */
 .content[data-intro] [data-type] > span,
 .content[data-intro] [data-stamp],
 .content[data-intro] :has(> [data-stamp]) {
   opacity: 0;
-}
-
-/* Colagem de ponta a ponta: --glue vai de 0 a 1 em velocidade constante (useIntro) e a
-   borda --glue-edge corre da ponta esquerda à direita do papel (de -2% a 102%: o mínimo
-   para não sobrar um fio de 1 px nas pontas, sem tempo parado fora dele). O recorte
-   mostra só a parte já assentada (com folga em cima, embaixo
-   e à esquerda para a sombra); na frente dela, uma dobra sombreada com um fio de luz
-   marca onde o papel está sendo pressionado, e some no último oitavo do papel. No fim,
-   o useIntro tira o recorte. */
-/* [data-intro-skip] (painéis do Roadmap) fica fora da colagem: o que aparece ao trocar
-   de aba, depois da entrada, já vem inteiro */
-.content[data-intro] .cut:not([data-intro-skip] .cut) {
-  --glue: 0;
-  --glue-edge: calc(var(--glue) * 104% - 2%);
-  --glue-fade: min(1, (1 - var(--glue)) * 8);
-
-  clip-path: inset(-40% calc(100% - var(--glue-edge)) -40% -20%);
-}
-
-.content[data-intro] .cut:not([data-intro-skip] .cut) > span {
-  position: relative;
-}
-
-.content[data-intro] .cut:not([data-intro-skip] .cut) > span::after {
-  content: '';
-  position: absolute;
-  /* cobre também a borda colorida do papel (o recorte rasgado do span apara o excesso) */
-  inset: -6px -4px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent calc(var(--glue-edge) - 18%),
-    rgb(0 0 0 / calc(0.1 * var(--glue-fade))) calc(var(--glue-edge) - 8%),
-    rgb(0 0 0 / calc(0.32 * var(--glue-fade))) calc(var(--glue-edge) - 5px),
-    rgb(255 255 255 / calc(0.55 * var(--glue-fade))) calc(var(--glue-edge) - 2px),
-    rgb(255 255 255 / calc(0.55 * var(--glue-fade))) var(--glue-edge),
-    transparent var(--glue-edge)
-  );
 }
 
 /* O carrossel da stack só começa a andar depois da entrada (teto de 2 s, INTRO.total);
@@ -61,13 +23,5 @@
   .content[data-intro] [data-stamp],
   .content[data-intro] :has(> [data-stamp]) {
     opacity: 1;
-  }
-
-  .content[data-intro] .cut {
-    clip-path: none;
-  }
-
-  .content[data-intro] .cut > span::after {
-    content: none;
   }
 }

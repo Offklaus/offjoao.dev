@@ -1,8 +1,8 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.0 → 1.2.1 (PATCH: lista de páginas do Princípio I sem a Capa)
-- Modified principles: I. Fidelidade ao Design (a Capa saiu e o Perfil abre a revista, a
-  pedido do dono em 2026-11-27); VI na 1.2.0 (exceção de rolagem do Roadmap)
+- Version change: 1.2.1 → 2.0.0 (MAJOR: o Princípio I deixa de exigir letras recortadas)
+- Modified principles: I. Fidelidade ao Design (títulos em texto normal na Open Sauce Sans, sem
+  recortes de papel, a pedido do dono em 2026-12-02)
 - Added principles: nenhum
 - Added sections: nenhuma
 - Removed sections: nenhuma
@@ -17,10 +17,11 @@ Sync Impact Report
 ### I. Fidelidade ao Design "Revista 2002"
 
 - O canvas de design "Portfólio — Revista 2002" é a fonte da verdade visual: paleta
-  (preto #000, página #0A0B0B, tinta #F2EFE8, papel #DDD7CA/#CFC8B8), tipografia
-  (Anton, Instrument Serif itálico, Bricolage Grotesque 800, Space Mono) e os
-  componentes de recorte de papel (letras recortadas); fotos e prints com contorno fino,
-  sem borda rasgada nem fita (revisão de 2026-11-25, a pedido do autor).
+  (preto #000, página #0A0B0B, tinta #F2EFE8, papel #DDD7CA) e tipografia (Open Sauce Sans
+  nos títulos e textos, Instrument Serif, Space Mono). Títulos, marca e marcos
+  são texto normal, sem recorte de papel rasgado (revisão de 2026-12-02, a pedido do
+  autor; neste ponto o site prevalece sobre o canvas); fotos e prints com contorno fino,
+  sem borda rasgada nem fita (revisão de 2026-11-25).
 - As páginas do canvas (Perfil, Destaque, Projetos, Roadmap, Contato) e a navegação
   de "folhear" (Anterior / folio NN/05 / Próxima) DEVEM existir no site. A Capa saiu em
   2026-11-27, a pedido do autor (repetia o Perfil); o Perfil abre a revista.
@@ -98,7 +99,8 @@ página impressa, e rolar quebra essa leitura.
 
 - **Runtime**: Node.js 22 LTS ou superior; npm como gerenciador de pacotes.
 - **Front**: Vite + React (JavaScript/JSX), React Router para as rotas das páginas,
-  CSS puro com variáveis (tokens) em `src/styles/`; fontes via Google Fonts.
+  CSS puro com variáveis (tokens) em `src/styles/`; fontes via Google Fonts, e a
+  Open Sauce Sans pelo pacote `@fontsource/open-sauce-sans` (OFL).
 - **Back (opcional)**: Node.js + Express em `server/`, só quando o Princípio IV permitir.
 - **Estrutura**: `src/components/` (peças reutilizáveis), `src/pages/` (uma por página
   da revista), `src/content/` (textos e dados), `public/` (imagens e currículo).
@@ -127,4 +129,4 @@ página impressa, e rolar quebra essa leitura.
 - Toda violação justificada vai na tabela "Complexity Tracking" do plano da feature.
 - Revisão de conformidade: ao final de cada feature, conferir os seis princípios.
 
-**Version**: 1.2.1 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-11-27
+**Version**: 2.0.0 | **Ratified**: 2026-11-18 | **Last Amended**: 2026-12-02

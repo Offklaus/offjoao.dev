@@ -37,15 +37,13 @@
   }
 }
 
-/* Título feito de recortes */
-.title-cuts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
+/* Título da página: texto normal */
+.page-title {
   margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
+  font-family: var(--f-title);
+  font-size: var(--fs-title);
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 /* Textos */
@@ -247,7 +245,7 @@
   gap: var(--gap-block);
 }
 
-/* Rótulo + título em recortes numa linha só (quebra naturalmente no celular) */
+/* Rótulo + título (quebra naturalmente no celular) */
 .destaque-head {
   display: flex;
   flex-direction: column;
@@ -255,7 +253,7 @@
 }
 
 .destaque-title {
-  gap: 6px 14px;
+  font-size: clamp(24px, min(4.8vw, 8svh), 76px);
 }
 
 .destaque-bloco {
@@ -593,6 +591,10 @@ a.channel:hover .channel-label {
   gap: 16px 32px;
 }
 
+.roadmap-head .page-title {
+  font-size: clamp(30px, min(5.4vw, 9svh), 80px);
+}
+
 /* Abas: a selecionada fica preenchida, como o item atual do menu */
 .tabs {
   display: flex;
@@ -764,12 +766,17 @@ a.channel:hover .channel-label {
   gap: 18px;
 }
 
+/* Anos e níveis: o fundo da página atrás do texto interrompe o trilho */
 .tl-marker {
   position: relative;
+  width: fit-content;
   margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
+  padding: 4px 12px 4px 0;
+  font-family: var(--f-title);
+  font-size: var(--fs-marker);
+  font-weight: 900;
   line-height: 1;
+  background: var(--c-page);
 }
 
 .tl-level-head {
@@ -981,6 +988,20 @@ a.channel:hover .channel-label {
   margin-bottom: 28px;
 }
 
+/* Títulos das colunas (Faculdade, Alura) e o nome da carreira */
+.col-title {
+  margin: 0;
+  font-family: var(--f-title);
+  font-size: var(--fs-marker);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.col-sub {
+  font-size: 0.7em;
+  color: var(--c-ink-soft);
+}
+
 .now-head .kicker {
   margin: 0;
   line-height: 1.5;
@@ -1017,7 +1038,8 @@ a.channel:hover .channel-label {
   }
 
   .tl--zigzag .tl-marker {
-    text-align: center;
+    margin-inline: auto;
+    padding-inline: 12px;
   }
 
   .tl--zigzag .tl-mods {
@@ -1110,7 +1132,7 @@ a.channel:hover .channel-label {
     font-size: 12px;
   }
 
-  /* o subtítulo do nível desce para baixo do recorte, alinhado aos cartões */
+  /* o subtítulo do nível desce para baixo do nome, alinhado aos cartões */
   .tl-level-head .kicker {
     flex-basis: 100%;
     padding-left: 56px;

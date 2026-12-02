@@ -40,7 +40,7 @@ WCAG 2.2 AA; sem rastreamento
 
 | Princípio | Como o plano cumpre | Status |
 |-----------|---------------------|--------|
-| I. Fidelidade ao design | Tokens em `src/styles/tokens.css`; classes de recorte copiadas do canvas para `paper.css`; desvios listados abaixo | ✅ |
+| I. Fidelidade ao design | Tokens em `src/styles/tokens.css`; títulos e textos na Open Sauce Sans; desvios listados abaixo | ✅ |
 | II. Conteúdo real | Todo texto em `src/content/site.js`; placeholders `[...]` preservados; "5 projetos" é derivado da lista | ✅ |
 | III. Acessível e responsivo | `header/nav/main`, skip link, `aria-current`, foco visível, alvos ≥ 44 px, `flex-wrap`/`clamp()` | ✅ |
 | IV. Simplicidade | Sem backend, sem estado global, só 1 dependência de runtime além do React | ✅ |
@@ -54,6 +54,11 @@ WCAG 2.2 AA; sem rastreamento
    pedido do dono (a informação repetia o Perfil, cujo layout ele prefere). O Perfil é a
    primeira página, em `/`; `/perfil` redireciona; o folio passa a "NN / 05" e a última
    página volta ao início.
+
+0.1. **Sem recortes de papel (2026-12-02)**: títulos, marca, anos e níveis do Roadmap são
+   texto normal na Open Sauce Sans, a pedido do dono (a Cooper BT foi testada antes). Saíram `Cut.jsx`, as classes de
+   recorte, a Anton e a colagem da entrada; o título passa a ser batido à máquina. O canvas
+   ainda mostra os recortes.
 
 1. **Movimento reduzido**: no canvas a regra `prefers-reduced-motion` repete a animação;
    aqui ela desliga a animação de folhear (FR-015).
@@ -144,13 +149,12 @@ src/
 ├── styles/
 │   ├── tokens.css         # cores, fontes, espaçamentos
 │   ├── global.css         # mesa, página, cabeçalho, rodapé, foco, animação
-│   ├── paper.css          # recortes, foto rasgada, fita
+│   ├── paper.css          # fotos e prints com contorno fino
 │   └── pages.css          # layout de cada página
 ├── components/
 │   ├── Layout.jsx         # moldura da página + título + foco/scroll
 │   ├── Masthead.jsx       # marca + menu
 │   ├── PageTurn.jsx       # ← Anterior · NN / 06 · Próxima →
-│   ├── Cut.jsx            # palavra recortada de papel
 │   ├── Photo.jsx          # foto/print com borda rasgada e fita
 │   └── SmartLink.jsx      # link interno/externo/ausente
 ├── pages/

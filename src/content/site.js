@@ -26,7 +26,7 @@ export const pages = [
 ]
 
 export const perfil = {
-  titulo: ['Quem', 'é o dev?'],
+  titulo: 'Quem é o dev?',
   lead: 'Estudante de Engenharia de Software na UNINTER, construindo sistemas web para problemas reais.',
   paragrafos: ['Em busca de estágio em desenvolvimento web.'],
   stack: ['JavaScript', 'Node.js', 'Express', 'React', 'PostgreSQL', 'FullStack'],
@@ -40,7 +40,7 @@ export const perfil = {
 
 export const destaque = {
   kicker: 'Matéria de capa · TCC',
-  titulo: ['Do', 'chão de fábrica', 'ao código'],
+  titulo: 'Do chão de fábrica ao código',
   subtitulo:
     'OEE-Fabric: um sistema web para medir a eficiência das máquinas, testado na Qualitronix Tecnologia.',
   image: {
@@ -116,7 +116,7 @@ export const projetos = [
  *   Checkpoints (`checkpoint: true`) aparecem na linha, mas não contam como curso.
  */
 export const roadmap = {
-  titulo: ['Roadmap', 'de estudos'],
+  titulo: 'Roadmap de estudos',
   faculdade: {
     nome: 'UNINTER',
     curso: 'Engenharia de Software',

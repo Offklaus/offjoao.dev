@@ -53,3 +53,21 @@ describe('US2 · Folhear a revista', () => {
     expect(document.title).toBe('offjoão.dev — Página não encontrada')
   })
 })
+
+describe('Títulos em texto normal', () => {
+  it.each([
+    ['/', 'Quem é o dev?'],
+    ['/destaque', 'Do chão de fábrica ao código'],
+    ['/projetos', 'Outras obras'],
+    ['/roadmap', 'Roadmap de estudos'],
+    ['/contato', 'Fale comigo'],
+    ['/nao-existe', 'Página não encontrada'],
+  ])('%s mostra "%s" sem recorte de papel', (path, titulo) => {
+    const { container } = renderAt(path)
+
+    const h1 = container.querySelector('h1')
+    expect(h1.textContent).toBe(titulo)
+    expect(h1).toHaveClass('page-title')
+    expect(container.querySelector('.cut')).not.toBeInTheDocument()
+  })
+})

@@ -1,6 +1,5 @@
 import { useId, useRef } from 'react'
 import { useSearchParams } from 'react-router'
-import Cut from '../components/Cut'
 import Type from '../components/Type'
 import { roadmap } from '../content/site'
 
@@ -8,18 +7,14 @@ import { roadmap } from '../content/site'
  * Roadmap de estudos (contracts/routes.md, "Roadmap"): duas abas, "Concluído" (linha do
  * tempo da faculdade) e "Cursando agora" (faculdade à esquerda, Alura à direita).
  * É a única página que rola (constituição 1.2.0): só o <main>, com a animação leve de
- * pages.css. Os painéis ficam fora da colagem de entrada (data-intro-skip): só o título
- * é colado, e nada que aparece ao trocar de aba fica escondido esperando a entrada.
+ * pages.css. Só o título e as abas entram batidos à máquina (<Type>): o que está nos
+ * painéis é texto puro, e nada que aparece ao trocar de aba fica escondido.
  */
 
 const ABAS = [
   { id: 'concluido', label: 'Concluído' },
   { id: 'cursando', label: 'Cursando agora' },
 ]
-
-const TITLE = 'clamp(34px, min(6.7vw, 10.5svh), 96px)'
-const TITLE_SERIF = 'clamp(32px, min(6.4vw, 10svh), 92px)'
-const MARKER = 'clamp(26px, 3vw, 40px)'
 
 const { faculdade, alura } = roadmap
 const anos = faculdade.concluidas
@@ -62,13 +57,8 @@ export default function Roadmap() {
   return (
     <div className="sheet sheet--scroll">
       <div className="roadmap-head">
-        <h1 className="title-cuts">
-          <Cut jag={2} tilt={1} font="anton" paper="white" size={TITLE}>
-            {roadmap.titulo[0]}
-          </Cut>{' '}
-          <Cut jag={1} tilt={2} font="serif" paper="news" size={TITLE_SERIF}>
-            {roadmap.titulo[1]}
-          </Cut>
+        <h1 className="page-title">
+          <Type text={roadmap.titulo} />
         </h1>
         <div className="tabs" role="tablist" aria-label="O que mostrar no roadmap" onKeyDown={onKeyDown}>
           {ABAS.map((aba) => (
@@ -99,7 +89,6 @@ export default function Roadmap() {
           aria-labelledby={`${base}-aba-${aba.id}`}
           className="roadmap-panel"
           hidden={aba.id !== atual}
-          data-intro-skip=""
         >
           {aba.id === 'concluido' ? (
             <Concluido />
@@ -125,13 +114,9 @@ function Concluido() {
       </div>
       <div className="tl tl--zigzag">
         <span className="tl-fill" aria-hidden="true" />
-        {anos.map((ano, k) => (
+        {anos.map((ano) => (
           <section key={ano.ano} className="tl-year">
-            <h2 className="tl-marker tl-in">
-              <Cut jag={[2, 1, 3, 2][k % 4]} tilt={[1, 2, 3, 2][k % 4]} font="anton" paper="white" size={MARKER}>
-                {ano.ano}
-              </Cut>
-            </h2>
+            <h2 className="tl-marker tl-in">{ano.ano}</h2>
             <ol className="tl-mods">
               {ano.modulos.map((modulo, i) => (
                 <li
@@ -179,21 +164,13 @@ function Cursando({ onVerConcluido }) {
       <div className="now-cols">
         <section className="now-col">
           <div className="now-head">
-            <h2 className="title-cuts">
-              <Cut jag={2} tilt={1} font="anton" paper="white" size={MARKER}>
-                Faculdade
-              </Cut>
-            </h2>
+            <h2 className="col-title">Faculdade</h2>
             <p className="kicker">
               {faculdade.nome} · {faculdade.curso} · módulo {cursando.modulo} de {cursando.ano}
             </p>
           </div>
           <div className="tl tl--rail tl--short">
-            <p className="tl-marker tl-in">
-              <Cut jag={2} tilt={2} font="anton" paper="white" size={MARKER}>
-                {cursando.ano}
-              </Cut>
-            </p>
+            <p className="tl-marker tl-in">{cursando.ano}</p>
             <div className="tl-mod">
               <span className="tl-badge is-now tl-in">
                 <span className="sr-only">Módulo </span>
@@ -228,14 +205,8 @@ function Cursando({ onVerConcluido }) {
 
         <section className="now-col">
           <div className="now-head">
-            <h2 className="title-cuts">
-              <Cut jag={1} tilt={2} font="anton" paper="white" size={MARKER}>
-                {alura.nome}
-              </Cut>{' '}
-              {/* jag 3: borda direita quase reta, o rasgo não come a última letra */}
-              <Cut jag={3} tilt={2} font="serif" paper="news" size="clamp(22px, 2.3vw, 30px)">
-                {alura.carreira}
-              </Cut>
+            <h2 className="col-title">
+              {alura.nome} <span className="col-sub">{alura.carreira}</span>
             </h2>
             <p className="kicker">
               Carreira ·{' '}
@@ -246,14 +217,10 @@ function Cursando({ onVerConcluido }) {
           </div>
           <div className="tl tl--rail">
             <span className="tl-fill" aria-hidden="true" />
-            {alura.niveis.map((nivel, k) => (
+            {alura.niveis.map((nivel) => (
               <div key={nivel.nome} className="tl-level">
                 <div className="tl-level-head tl-in">
-                  <h3 className="tl-marker">
-                    <Cut jag={[2, 1, 3, 2][k % 4]} tilt={[1, 2, 3, 2][k % 4]} font="anton" paper="white" size={MARKER}>
-                      {nivel.nome}
-                    </Cut>
-                  </h3>
+                  <h3 className="tl-marker">{nivel.nome}</h3>
                   <p className="kicker">{nivel.sobre}</p>
                 </div>
                 <ol className="tl-mods" aria-label={`Cursos do nível ${nivel.nome}`}>

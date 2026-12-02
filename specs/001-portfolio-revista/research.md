@@ -31,6 +31,11 @@ fixam as escolhas técnicas.
 
 ## R4 — Fontes
 
+*(Revisão 2026-12-02: a Anton e a Bricolage Grotesque saíram; títulos e textos usam a Open
+Sauce Sans (OFL-1.1), servida do próprio site pelo pacote `@fontsource/open-sauce-sans`, nos
+pesos 400, 500, 700, 800 e 900. A Cooper BT foi testada e descartada: kit pago, sem licença
+junto do arquivo, e o repositório é público.)*
+
 - **Decision**: Google Fonts (Anton, Bricolage Grotesque, Instrument Serif, Space Mono)
   com `preconnect` e `display=swap`, e pilhas de fallback (`Impact`, `Georgia`,
   `system-ui`, `monospace`).
@@ -88,6 +93,9 @@ fixam as escolhas técnicas.
   (mais navegação, mais estado); `overflow: hidden` sem válvula (corta conteúdo).
 
 ## R14 — Entrada de página: colagem e máquina de escrever (2026-11-25, FR-019)
+
+*(Revisão 2026-12-02: a colagem saiu junto com os papéis rasgados; ficam a máquina de
+escrever e o carimbo dos ícones. O que segue sobre a colagem é histórico.)*
 
 - **Decisão**: `motion` (gratuito) com `animate()` + `stagger()` num `useLayoutEffect` do
   `Leaf` (`src/motion/useIntro.js`); tempos únicos em `src/motion/intro.js`. Papel
