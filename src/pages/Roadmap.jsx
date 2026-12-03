@@ -211,7 +211,8 @@ function Cursando({ onVerConcluido }) {
             <p className="kicker">
               Carreira ·{' '}
               <span>
-                {feitos} de {cursosAlura.length} cursos concluídos · {andamento} em andamento
+                {feitos} de {cursosAlura.length} cursos concluídos
+                {andamento > 0 && ` · ${andamento} em andamento`}
               </span>
             </p>
           </div>

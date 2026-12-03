@@ -70,7 +70,8 @@ enquanto `href` for `null`).
 | `cursos[].checkpoint` | boolean | atividade de fim de nível; não conta como curso |
 
 **Derivados**: total de disciplinas concluídas (hoje 46); cursos da Alura concluídos e em
-andamento sobre o total sem checkpoints (hoje 1 e 1 de 24). O progresso não se atualiza
+andamento sobre o total sem checkpoints (hoje 2 de 24, a Base completa, e nenhum em
+andamento: aí a parte "em andamento" não aparece). O progresso não se atualiza
 sozinho: é copiado da Alura para `site.js`.
 
 ## ContactChannel (`contatos`, lista ordenada)

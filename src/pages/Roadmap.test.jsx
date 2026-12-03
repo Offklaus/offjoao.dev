@@ -81,7 +81,8 @@ describe('US7 · Roadmap de estudos', () => {
     const painel = screen.getByRole('tabpanel', { name: 'Cursando agora' })
     const niveis = within(painel).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(niveis).toEqual(['Base', 'Nível 1', 'Nível 2', 'Nível 3'])
-    expect(within(painel).getByText('1 de 24 cursos concluídos · 1 em andamento')).toBeInTheDocument()
+    // Base completa: 2 concluídos e nenhum em andamento (a parte "em andamento" some)
+    expect(within(painel).getByText('2 de 24 cursos concluídos')).toBeInTheDocument()
 
     const cursos = within(painel)
       .getAllByRole('list', { name: /^Cursos do nível/ })
@@ -90,7 +91,7 @@ describe('US7 · Roadmap de estudos', () => {
 
     const curso = (titulo) => cursos.find((li) => li.querySelector('b')?.textContent === titulo)
     expect(curso('Pensamento computacional')).toHaveTextContent('Concluído · 100%')
-    expect(curso('Python')).toHaveTextContent('Estudando agora · 22%')
+    expect(curso('Python')).toHaveTextContent('Concluído · 100%')
     expect(curso('LangGraph')).toHaveTextContent('A fazer')
 
     // o atalho da coluna da faculdade volta para a aba Concluído

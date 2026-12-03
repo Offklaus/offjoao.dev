@@ -209,7 +209,7 @@ export const roadmap = {
             sub: 'Fundamentos da computação e lógica de programação',
             progresso: 100,
           },
-          { titulo: 'Python', sub: 'Inteligência Artificial Aplicada', progresso: 22 },
+          { titulo: 'Python', sub: 'Inteligência Artificial Aplicada', progresso: 100 },
         ],
       },
       {
