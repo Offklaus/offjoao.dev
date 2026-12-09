@@ -341,17 +341,6 @@
   justify-content: flex-end;
 }
 
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-family: var(--f-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 @media (min-width: 861px) {
   .destaque-spread > .destaque-text {
     flex: 1.1 1 460px;

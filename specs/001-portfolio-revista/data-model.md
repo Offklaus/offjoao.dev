@@ -52,8 +52,8 @@ lista ("05"); `prev`/`next` = vizinhos na lista. A última página aponta `next`
 | `status` | string? | etiqueta no canto do print (ex.: `'Em produção'`); ausente = sem etiqueta (só em `projetos`) |
 
 `destaque` acrescenta: `kicker`, `titulo: string`, `subtitulo`, `resumo`, `tipo`,
-`stack`, `repo: { label: string, href: string | null }` (o rótulo fica entre colchetes
-enquanto `href` for `null`).
+`stack`, `artigo: { label: string, href: string }` (PDF em `public/`). O `repo` saiu em
+2026-12-07: a página mostra só o artigo.
 
 ## Roadmap (`roadmap`)
 

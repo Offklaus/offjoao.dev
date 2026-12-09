@@ -328,3 +328,8 @@ Task: "Componente Cut em src/components/Cut.jsx"   (T010)
 - [X] T111 `Cut.jsx`, classes de recorte e tokens do papel-jornal apagados; títulos com `<Type>`, marca, anos, níveis e colunas do Roadmap em texto; `titulo` vira texto em `site.js`
 - [X] T112 Colagem fora de `intro.js`, `useIntro.js` e `intro.css`; `data-intro-skip` removido
 - [X] T113 Conferir as 5 rotas e a 404 nas 8 telas, entrada ≤ 2 s, `npm run lint`, `npm test`, `npm run build`
+
+## Phase 25: TCC só com o artigo (US4, FR-006)
+
+- [X] T114 Teste primeiro em `src/pages/Destaque.test.jsx`: a ficha técnica sem link do repositório, e o único link do conteúdo é "Ver artigo"
+- [X] T115 `destaque.repo` fora de `src/content/site.js`, o `SmartLink` do repositório fora de `src/pages/Destaque.jsx` e a regra `.repo-link` fora de `src/styles/pages.css`; spec, modelo de dados e README

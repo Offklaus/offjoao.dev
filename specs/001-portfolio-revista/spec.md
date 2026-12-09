@@ -105,21 +105,22 @@ certo (cliente de e-mail, perfil do GitHub, perfil do LinkedIn, download do PDF)
 
 Na página Destaque, o visitante lê a "matéria de capa" sobre o TCC: "Do chão de fábrica
 ao código" — OEE-Fabric, um sistema web para medir a eficiência das máquinas, testado na
-Qualitronix Tecnologia — com imagem, resumo, tipo (TCC · artigo), tecnologias e link para
-o repositório.
+Qualitronix Tecnologia — com imagem, resumo, tipo (TCC · artigo), tecnologias e o botão
+"Ver artigo" para o PDF. *(Revisão 2026-12-07: "tire o link do repositorio do meu tcc, acho
+melhor nao ter o link, e so o acesso ao artigo". O link do repositório saiu.)*
 
 **Why this priority**: é o projeto mais forte e mostra impacto real, mas o portfólio já
 entrega valor sem ele.
 
 **Independent Test**: abrir a página Destaque e conferir título, subtítulo, imagem,
-resumo, ficha técnica e link do repositório.
+resumo, ficha técnica e o botão do artigo (sem link do repositório).
 
 **Acceptance Scenarios**:
 
 1. **Given** a página Destaque, **When** carrega, **Then** mostra o rótulo "Matéria de capa ·
    TCC", o título e o subtítulo sobre o OEE-Fabric.
-2. **Given** a ficha técnica, **When** o visitante aciona "Ver repositório ↗", **Then** o
-   repositório abre em nova aba.
+2. **Given** a página Destaque, **When** o visitante aciona "Ver artigo ↗", **Then** o PDF do
+   TCC abre em nova aba; a página não traz link para o repositório.
 
 ---
 
@@ -245,7 +246,8 @@ cursos da Alura com o estado de cada um.
   esquerda para a direita, sem botão de pausa (pausa só com o mouse em cima) e parada com
   `prefers-reduced-motion`. *(Revisão 2026-11-26: "tire esse botao de pausar".)*
 - **FR-006**: A página Destaque MUST exibir rótulo, título, subtítulo, imagem, resumo e
-  ficha técnica (tipo, stack, link do repositório) do OEE-Fabric; a stack em etiquetas
+  ficha técnica (tipo e stack) do OEE-Fabric e o botão "Ver artigo" (PDF), sem link do
+  repositório (revisão 2026-12-07); a stack em etiquetas
   com o ícone de cada tecnologia (só os ícones no celular).
 - **FR-007**: A página Projetos MUST exibir os projetos (hoje três) em cartões numerados com
   imagem, nome, descrição e a stack usada (etiquetas com ícone; no celular, selos só com o

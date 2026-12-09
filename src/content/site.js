@@ -55,10 +55,10 @@ export const destaque = {
   solucao:
     'Sistema web em que o operador registra cada evento na hora e o OEE sai em segundos, por ordem de produção, máquina e setor.',
   tipo: 'TCC · artigo',
-  // Do repositório: front em JavaScript puro (esbuild) e API em Express sobre PostgreSQL
+  // Do código do OEE-Fabric: front em JavaScript puro (esbuild) e API em Express sobre PostgreSQL
   stack: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL'],
+  // só o artigo: o repositório fica fora da página, a pedido do dono (2026-12-07)
   artigo: { label: 'Ver artigo', href: '/artigo-tcc-oee-fabric.pdf' },
-  repo: { label: 'Ver repositório', href: 'https://github.com/Offklaus/OEE-Fabric' },
 }
 
 // status: etiqueta de papel no canto do print (ex.: 'Em produção'); sem status, sem etiqueta

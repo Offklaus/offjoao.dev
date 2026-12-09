@@ -34,8 +34,7 @@ mexer nos componentes.
 
 - [x] Foto do perfil (`public/foto-joao.webp`); o Perfil abre a revista desde que a Capa saiu
 - [x] Frase pessoal no perfil (`perfil.paragrafos[0]`): em busca de estágio
-- [x] Repositório do OEE-Fabric (`destaque.repo`) — **o repositório está privado no GitHub:
-  visitantes veem 404 até ele ficar público**
+- O TCC (OEE-Fabric) mostra só o botão do artigo; o link do repositório saiu da página
 - [x] Print, problema, solução, tecnologias e artigo do OEE-Fabric (`destaque`)
 - [x] Prints e links do Salon Beauty (antigo Lapidare) e da Oppe Clothing (`public/projetos/*.webp`)
 - [x] AdoPet: link e print (`public/projetos/adopet.webp`)

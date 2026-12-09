@@ -31,7 +31,7 @@ describe('US4 · Matéria de capa', () => {
     expect(artigo).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('mostra a ficha técnica e o link do repositório do TCC em nova aba', () => {
+  it('mostra a ficha técnica e só o artigo como link, sem o repositório', () => {
     renderAt('/destaque')
 
     expect(screen.getByText('TCC · artigo')).toBeInTheDocument()
@@ -40,8 +40,9 @@ describe('US4 · Matéria de capa', () => {
     for (const item of stack) {
       expect(item.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     }
-    const repo = screen.getByRole('link', { name: /Ver repositório/ })
-    expect(repo).toHaveAttribute('href', 'https://github.com/Offklaus/OEE-Fabric')
-    expect(repo).toHaveAttribute('target', '_blank')
+    expect(screen.queryByRole('link', { name: /reposit/i })).not.toBeInTheDocument()
+    expect(screen.queryByText(/github\.com/)).not.toBeInTheDocument()
+    const links = within(screen.getByRole('main')).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual(['Ver artigo ↗ (PDF, abre em nova aba)'])
   })
 })

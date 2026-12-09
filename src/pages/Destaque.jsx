@@ -1,5 +1,4 @@
 import Photo from '../components/Photo'
-import SmartLink from '../components/SmartLink'
 import StackList from '../components/StackList'
 import Type from '../components/Type'
 import { withBase } from '../content/base'
@@ -55,10 +54,6 @@ export default function Destaque() {
               {destaque.artigo.label} <span aria-hidden="true">↗</span>
               <span className="sr-only"> (PDF, abre em nova aba)</span>
             </a>
-            <SmartLink className="repo-link" href={destaque.repo.href}>
-              {destaque.repo.label}
-              {destaque.repo.href && <span aria-hidden="true"> ↗</span>}
-            </SmartLink>
           </div>
         </div>
 
