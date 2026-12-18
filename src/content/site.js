@@ -216,13 +216,13 @@ export const roadmap = {
         nome: 'Nível 1',
         sobre: 'Construção de agentes inteligentes com RAG',
         cursos: [
-          { titulo: 'LangChain e Python', sub: 'Criando ferramentas com a OpenAI', progresso: 0 },
+          { titulo: 'LangChain e Python', sub: 'Criando ferramentas com a OpenAI', progresso: 100 },
           {
             titulo: 'Arquiteturas RAG com LLMs',
             sub: 'Embeddings, busca semântica e criação de agentes com LangChain',
-            progresso: 0,
+            progresso: 100,
           },
-          { titulo: 'LangChain', sub: 'Técnicas avançadas de RAG', progresso: 0 },
+          { titulo: 'LangChain', sub: 'Técnicas avançadas de RAG', progresso: 100 },
           { titulo: 'LangGraph', sub: 'Orquestrando agentes e multiagentes', progresso: 0 },
           {
             titulo: 'Protocolos e arquitetura para construção de agentes',

@@ -70,7 +70,7 @@ lista ("05"); `prev`/`next` = vizinhos na lista. A última página aponta `next`
 | `cursos[].checkpoint` | boolean | atividade de fim de nível; não conta como curso |
 
 **Derivados**: total de disciplinas concluídas (hoje 46); cursos da Alura concluídos e em
-andamento sobre o total sem checkpoints (hoje 2 de 24, a Base completa, e nenhum em
+andamento sobre o total sem checkpoints (hoje 5 de 24: a Base e os 3 primeiros do Nível 1; nenhum em
 andamento: aí a parte "em andamento" não aparece). O progresso não se atualiza
 sozinho: é copiado da Alura para `site.js`.
 
